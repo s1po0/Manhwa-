@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مانهوا · هەرزانتر — نموونە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090c;
+    --jade:#4ea88a;
+    --gold:#c9a86a;
+    --fg:#eae7e1;
+    --dim:#969d99;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 80% -10%, #16302c 0%, transparent 62%),
+      radial-gradient(900px 600px at 5% 105%, #33192a 0%, transparent 58%),
+      var(--bg);
+    color:var(--fg);
+    font-family:'Noto Kufi Arabic', system-ui, sans-serif;
+    line-height:1.8;
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    min-height:100vh;display:grid;place-items:center;
+    padding:80px 28px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:url("../manhua-v3-dragon.png") center/cover;
+    opacity:.32;filter:blur(1px) saturate(.85);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,9,12,.55) 0%,rgba(8,9,12,.88) 60%,var(--bg) 100%);
+  }
+  .hero-in{position:relative;z-index:2;max-width:760px;text-align:center}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;color:var(--jade);
+    margin:0 0 22px;font-weight:500;
+  }
+  h1{
+    font-size:clamp(38px,7vw,84px);font-weight:700;line-height:1.1;margin:0 0 28px;
+    background:linear-gradient(160deg,#fff 0%,#b9e6d2 40%,#e2c894 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    font-size:clamp(15px,1.8vw,18.5px);font-weight:300;color:#c3cac6;
+    margin:0 0 40px;line-height:2;
+  }
+  .cta{
+    display:inline-flex;align-items:center;gap:11px;
+    padding:15px 34px;border-radius:999px;
+    background:linear-gradient(100deg,var(--jade),#7fd1b0);
+    color:#06120e;font-weight:700;font-size:15px;text-decoration:none;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(78,168,138,.6)}
+
+  /* ===== sections ===== */
+  section{max-width:1280px;margin:0 auto;padding:96px 28px}
+  .sec-head{margin:0 0 44px;max-width:64ch}
+  .sec-num{
+    font-size:12px;letter-spacing:.2em;color:var(--gold);
+    font-weight:500;margin:0 0 16px;
+  }
+  h2{
+    font-size:clamp(25px,3.4vw,40px);font-weight:700;line-height:1.28;margin:0 0 18px;
+  }
+  .sec-head p{font-weight:300;color:var(--dim);margin:0;line-height:2}
+
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;
+  }
+  .card{
+    margin:0;border-radius:14px;overflow:hidden;background:#0d1014;
+    border:1px solid rgba(255,255,255,.08);
+    transition:transform .35s,border-color .35s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(78,168,138,.4)}
+  .card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+  .card figcaption{padding:15px 17px;font-size:13px;color:var(--dim);font-weight:300}
+
+  /* ===== style table ===== */
+  .compare{
+    width:100%;border-collapse:collapse;margin:0;font-size:14px;
+  }
+  .compare th,.compare td{
+    padding:15px 18px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);
+    font-weight:300;
+  }
+  .compare th{
+    font-weight:500;font-size:12.5px;letter-spacing:.06em;color:var(--dim);
+    background:rgba(255,255,255,.025);
+  }
+  .compare td:last-child{color:#8fe0bd;font-weight:500}
+  .compare td:first-child{color:var(--fg);font-weight:500}
+
+  /* ===== code ===== */
+  pre{
+    background:#0b0e12;border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;padding:22px 24px;overflow-x:auto;
+    direction:ltr;text-align:left;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13px;line-height:1.85;color:#b6c4be;
+  }
+  .cmt{color:#5c6b66}
+  .kw{color:#7fd1a8}
+  .str{color:#e2c894}
+
+  .repos{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .repos li{
+    display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;
+    padding:16px 20px;border-radius:11px;
+    background:rgba(255,255,255,.032);
+    border:1px solid rgba(255,255,255,.06);
+    font-size:14px;
+  }
+  .repos b{color:#8fe0bd;font-weight:500;font-family:ui-monospace,monospace;direction:ltr;font-size:13px}
+  .repos span{color:var(--dim);font-weight:300;font-size:13px}
+
+  .callout{
+    border-right:3px solid var(--gold);
+    background:rgba(201,168,106,.07);
+    padding:20px 26px;border-radius:0 11px 11px 0;
+    margin:32px 0 0;font-size:14px;font-weight:300;color:#cfd6d2;
+  }
+  .callout b{color:var(--gold);font-weight:600}
+
+  .todo{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+  .todo li{
+    display:flex;gap:13px;align-items:flex-start;font-size:14px;font-weight:300;color:#b8bfbb;
+    padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .todo li::before{content:"○";color:var(--dim);flex-shrink:0}
+
+  footer{
+    text-align:center;padding:60px 28px 80px;color:#5f6a66;font-size:12.5px;
+    border-top:1px solid rgba(255,255,255,.06);margin-top:40px;font-weight:300;
+  }
+  @media(max-width:600px){ section{padding:64px 20px} }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">مانهوا · کوردی سۆرانی</p>
+    <h1>دراژی زێڕین</h1>
+    <p class="lede">
+      هەزار ساڵە خەوتووە. ئەو کەسەی دەیکاتەوە،
+      دەبێت بە خاوەنی جیهانێکی نوێ — یان لەناو دەچێت.
+    </p>
+    <a class="cta" href="#demo">دەست پێ بکە ▸</a>
+  </div>
+</div>
+
+<!-- ================= STYLE ================= -->
+<section>
+  <div class="sec-head">
+    <p class="sec-num">٠١ — ستایلی هونەر</p>
+    <h2>مانهوای ڕەنگاوڕەنگ</h2>
+    <p>ئەم ستایلە لە نێوان چوار ئەزمونەکە هەڵبژێردرا: خەتی زۆر نازک، نیگارکێشیی تێکەڵ، جلی هانفوی چینی، قژی درێژی شەق، و ڕەنگی جواهیر.</p>
+  </div>
+
+  <table class="compare">
+    <thead>
+      <tr><th></th><th>مانهوای کۆری</th><th>مانهوا (چینی) ✅</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>خەت</td><td>ئەستوور، وەرزشی</td><td>زۆر نازک، نەرم</td></tr>
+      <tr><td>سێبەر</td><td>cel توند، هەچینگ</td><td>نیگارکێشی تێکەڵ</td></tr>
+      <tr><td>جل</td><td>مۆدێرن / سەربازی</td><td>هانفوی چینی</td></tr>
+      <tr><td>قژ</td><td>کورت / ناوەند</td><td>درێژی شەق</td></tr>
+      <tr><td>هەست</td><td>ئۆربان، ئەکشن</td><td>ئەمرتایی، خەونئامێز</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= PAGES ================= -->
+<section id="demo">
+  <div class="sec-head">
+    <p class="sec-num">٠٢ — پەڕەکان</p>
+    <h2>لێتەرینگی کوردی</h2>
+    <p>هەر سێ پەڕە بە <code>tools/kbubble.py</code> لێتەرینگ کراون — بە کۆد، نەک بە AI. دەقەکان بە فۆنتی <b>Noto Naskh Arabic</b> و <b>arabic-reshaper</b> + <b>python-bidi</b> دانراون.</p>
+  </div>
+
+  <div class="cards">
+    <figure class="card"><img src="page-dragon.png" alt="دراژ"><figcaption>بڵاوەی چوارگۆشە · فۆنتی نەسخ · ٣٣px</figcaption></figure>
+    <figure class="card"><img src="page-portrait.png" alt="پۆرترێت"><figcaption>بڵاوەی ئێلیپس · دووکەڵ بۆ چەپ</figcaption></figure>
+    <figure class="card"><img src="page-fullbody.png" alt="تەواو"><figcaption>بڵاوەی گەورە · دەقی درێژ</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= CODE ================= -->
+<section>
+  <div class="sec-head">
+    <p class="sec-num">٠٣ — کۆد</p>
+    <h2>چۆن دروستکرا</h2>
+    <p>تەنها یەک فەرمان. شوێن و قەبارەی بڵاوە بە ژمارە دیاری دەکەیت.</p>
+  </div>
+
+<pre><span class="cmt"># دامەزراندن</span>
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+<span class="cmt"># لێتەرینگ</span>
+.venv/bin/python tools/kbubble.py \
+  -i assets/manhua-v3-dragon.png \
+  -t <span class="str">"ئەمە دراژی زێڕینە کە هەزار ساڵە خەوتووە"</span> \
+  -b 45,70,350,165 \
+  --font naske --size 33 \
+  --out assets/lettered/page-dragon.png</pre>
+</section>
+
+<!-- ================= REPOS ================= -->
+<section>
+  <div class="sec-head">
+    <p class="sec-num">٠٤ — سەرچاوەکان</p>
+    <h2>ڕیپۆکانی بەکارهێنراو</h2>
+    <p>هەر یەکێکیان بە ڕاستەقینە بەکارهێنرا — نەک تەنها ناویان هاتووە.</p>
+  </div>
+
+  <ul class="repos">
+    <li><b>google/fonts</b><span>Noto Naskh / Kufi Arabic — ١,٥٥١+ گلیف، تەواو بۆ کوردی</span></li>
+    <li><b>Moxammad/Kurdish-Fonts...</b><span>٦ فۆنتی کوردی (KChimen, KTewar, ...)</span></li>
+    <li><b>arabic-reshaper</b><span>شێوەدانی پیتەکان — initial/medial/final</span></li>
+    <li><b>python-bidi</b><span>ڕێکخستنی ڕاست-بۆ-چەپ</span></li>
+    <li><b>python-pillow</b><span>کێشانی بڵاوە و دەق لەسەر وێنە</span></li>
+  </ul>
+
+  <div class="callout">
+    <b>کێشەیەک کە چارەسەرکرا:</b>
+    فۆنتە کوردییە کۆنەکان (Unikurd) <b>٣ گلیفیان کەمە</b> — <code>ک</code>، <code>ه</code>، <code>و</code>.
+    بۆیە دەقەکە وەک □ دەردەچوو. چارەسەر: گۆڕین بۆ <b>NotoNaskhArabic.ttf</b>.
+  </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section>
+  <div class="sec-head">
+    <p class="sec-num">٠٥ — داهاتوو</p>
+    <h2>هەنگاوی داهاتوو</h2>
+  </div>
+  <ul class="todo">
+    <li>ڕیدەری وێب توون بە Next.js + RTL (ئارکیتێکتچەری <b>uchiyomi</b>)</li>
+    <li>سکڵی <b>character-lock</b> بۆ یەکگرتوویی کارەکتەر</li>
+    <li>پێکهاتەی چیرۆک + پانێل بەندی</li>
+    <li>وەرگێڕانی ئۆتۆماتیکی بە <b>comic-translate</b></li>
+  </ul>
+</section>
+
+<footer>
+  دروستکراو بە کۆد، نەک بە AI · ئەم پەڕەیە نموونەیە
+</footer>
+
+</body>
+</html>
