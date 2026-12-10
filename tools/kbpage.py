@@ -131,6 +131,69 @@ def title_card(w, title, subtitle=""):
                fill=(176, 172, 162, 255))
     return card
 
+# ---------------------------------------------------------------- ئینگلیزی
+LATIN_FONT = ROOT / "assets" / "fonts" / "DejaVuSans-Bold.ttf"
+LATIN_IT = ROOT / "assets" / "fonts" / "DejaVuSerif-Bold.ttf"
+
+
+def _font(path, size):
+    return ImageFont.truetype(str(path), size)
+
+
+def latin_wrap(font, text, max_w):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if font.getlength(trial) <= max_w or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def narration_box(draw, text, box, size=25, dark=True):
+    """سندوقی چیرۆکگێڕی — کرداری ئینگلیزی بۆ مانهوا."""
+    x, y, w, h = box
+    bg = (8, 8, 10, 232) if dark else (250, 248, 242, 240)
+    fg = (238, 232, 218, 255) if dark else (24, 24, 28, 255)
+    draw.rectangle([x, y, x + w, y + h], fill=bg)
+    draw.rectangle([x, y, x + 4, y + h], fill=GOLD)
+    font = _font(LATIN_IT if dark else LATIN_FONT, size)
+    lines = latin_wrap(font, text, w - 40)
+    lh = size * 1.45
+    cy = y + (h - (len(lines) - 1) * lh) / 2 - size * 0.62
+    for ln in lines:
+        draw.text((x + 24, cy), ln, font=font, fill=fg)
+        cy += lh
+
+
+def speech_bubble(draw, text, box, size=24, tail="bl", invert=False):
+    """بڵاوەی قسە بە ئینگلیزی."""
+    x, y, w, h = box
+    fill = (16, 16, 20, 240) if invert else PAPER
+    line = (214, 174, 96, 255) if invert else INK
+    text_c = (240, 234, 220, 255) if invert else INK
+    draw.rounded_rectangle([x, y, x + w, y + h], radius=min(26, h // 3),
+                           fill=fill, outline=line, width=3)
+    tw_ = int(min(22, w * 0.09))
+    if tail in ("bl", "br"):
+        tx = x + (w * 0.28 if tail == "bl" else w * 0.66)
+        ty = y + h - 2
+        tip = (tx + (-tw_, tw_)[tail == "br"], ty + tw_ * 1.6)
+        draw.polygon([(tx, ty), (tx + tw_, ty), tip], fill=fill)
+        draw.line([(tx, ty), tip], fill=line, width=3)
+        draw.line([(tx + tw_, ty), tip], fill=line, width=3)
+    font = _font(LATIN_FONT, size)
+    lines = latin_wrap(font, text, w - 42)
+    lh = size * 1.4
+    cy = y + (h - (len(lines) - 1) * lh) / 2 - size * 0.6
+    for ln in lines:
+        draw.text((x + (w - font.getlength(ln)) / 2, cy), ln, font=font, fill=text_c)
+        cy += lh
+
 
 # ---------------------------------------------------------------- پەڕە
 def build(spec: dict, out: Path, mode="webtoon"):
@@ -152,17 +215,34 @@ def build(spec: dict, out: Path, mode="webtoon"):
         panel = fit_panel(src, W, ph, p.get("focus", (0.5, 0.5)))
         d = ImageDraw.Draw(panel, "RGBA")
 
+        def _box(at):
+            return (round(at[0] * W), round(at[1] * ph),
+                    round(at[2] * W), round(at[3] * ph))
+
+        # لێتەرینگی یەکگرتوو — narration / speech (کوردی + ئینگلیزی)
+        for it in p.get("lettering", []):
+            at = it.get("at", [0.05, 0.05, 0.55, 0.14])
+            kind = it.get("type", "say")
+            if kind == "narr":
+                narration_box(d, it["text"], _box(at),
+                              it.get("size", 25), it.get("dark", True))
+            else:
+                speech_bubble(d, it["text"], _box(at), it.get("size", 24),
+                              it.get("tail", "bl"), it.get("invert", False))
+
+        # بۆ کۆنترۆلی کوردی (بڵاوە)
         for b in p.get("bubbles", []):
-            at = b.get("at", [0.05, 0.06, 0.44, 0.18])
-            box = (round(at[0] * W), round(at[1] * ph),
-                   round(at[2] * W), round(at[3] * ph))
-            bubble(d, b["text"], box, FONTS[b.get("font", "naske")],
-                   b.get("size", 30), b.get("shape", "round"), b.get("tail", "bl"))
+            bubble(d, b["text"], _box(b.get("at", [0.05, 0.06, 0.44, 0.18])),
+                   FONTS[b.get("font", "naske")], b.get("size", 30),
+                   b.get("shape", "round"), b.get("tail", "bl"))
 
         if p.get("caption"):
             caption_bar(d, p["caption"], 0, ph - 76, W)
 
         strips.append(panel)
+
+    if spec.get("seamless", False):
+        gutter = 0
 
     total_h = sum(s.height for s in strips) + gutter * (len(strips) + 1)
     page = Image.new("RGBA", (W, total_h), (250, 249, 246, 255))
