@@ -103,6 +103,57 @@ def caption_bar(draw, text, x, y, w, size=26):
               shown, font=font, fill=(246, 240, 226, 255))
 
 
+def sfx(img, text, pos, size=96, color=(250, 246, 238, 255), rot=0, outline=(10, 10, 12, 255)):
+    """دەنگی شەڕ / SFX — نووسینی گەورەی لار."""
+    font = _font(LATIN_FONT, size)
+    w = font.getlength(text)
+    pad = size
+    layer = Image.new("RGBA", (int(w + pad * 2), int(size * 2)), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    x, y = pad, size * 0.35
+    for dx in (-5, -3, 0, 3, 5):
+        for dy in (-5, -3, 0, 3, 5):
+            ld.text((x + dx, y + dy), text, font=font, fill=outline)
+    ld.text((x, y), text, font=font, fill=color)
+    if rot:
+        layer = layer.rotate(rot, resample=Image.BICUBIC, expand=True)
+    img.alpha_composite(layer, (int(pos[0] - layer.width * 0.25),
+                               int(pos[1] - layer.height * 0.3)))
+
+
+def text_panel(w, h, line, sub=""):
+    """پانێلی بێدەنگ — ڕەشی تەواو لەگەڵ یەک ڕستە."""
+    p = Image.new("RGBA", (w, h), (7, 7, 9, 255))
+    d = ImageDraw.Draw(p)
+    font = _font(LATIN_IT, max(26, int(w * 0.062)))
+    lines = latin_wrap(font, line, w - int(w * 0.22))
+    lh = font.size * 1.5
+    cy = (h - (len(lines) - 1) * lh) / 2 - font.size * 0.6
+    for ln in lines:
+        d.text(((w - font.getlength(ln)) / 2, cy), ln, font=font,
+               fill=(240, 234, 220, 255))
+        cy += lh
+    if sub:
+        f2 = _font(LATIN_FONT, max(13, int(w * 0.024)))
+        d.text(((w - f2.getlength(sub)) / 2, h - 46), sub, font=f2,
+               fill=(150, 140, 120, 255))
+    return p
+
+
+def white_panel(w, h, line):
+    """پانێلی سپی — بۆ کاتێک دەنگ نەماوە."""
+    p = Image.new("RGBA", (w, h), (248, 246, 241, 255))
+    d = ImageDraw.Draw(p)
+    font = _font(LATIN_IT, max(24, int(w * 0.055)))
+    lines = latin_wrap(font, line, w - int(w * 0.24))
+    lh = font.size * 1.55
+    cy = (h - (len(lines) - 1) * lh) / 2 - font.size * 0.6
+    for ln in lines:
+        d.text(((w - font.getlength(ln)) / 2, cy), ln, font=font, fill=(24, 24, 30, 255))
+        cy += lh
+    return p
+
+
 # ---------------------------------------------------------------- سەردێڕ
 def title_card(w, title, subtitle=""):
     h = 210 if subtitle else 150
@@ -157,6 +208,10 @@ def latin_wrap(font, text, max_w):
 def narration_box(draw, text, box, size=25, dark=True):
     """سندوقی چیرۆکگێڕی — کرداری ئینگلیزی بۆ مانهوا."""
     x, y, w, h = box
+    # بەرزی خۆکار — بەپێی ژمارەی دێڕەکان
+    probe = _font(LATIN_IT if dark else LATIN_FONT, size)
+    n = len(latin_wrap(probe, text, w - 40))
+    h = max(h, int(n * size * 1.45 + size * 0.95))
     bg = (8, 8, 10, 232) if dark else (250, 248, 242, 240)
     fg = (238, 232, 218, 255) if dark else (24, 24, 28, 255)
     draw.rectangle([x, y, x + w, y + h], fill=bg)
@@ -208,11 +263,16 @@ def build(spec: dict, out: Path, mode="webtoon"):
         ratio = float(p.get("ratio", 1.35))
         ph = round(W * ratio) if p.get("ratio") else None
 
-        src = Image.open(ROOT / p["image"]).convert("RGBA")
-        if ph is None:  # بێ ratio → بەپێی وێنە
-            ph = round(W * src.height / src.width)
+        if p.get("kind") == "text":
+            ph = round(W * float(p.get("ratio", 0.45)))
+            panel = (white_panel(W, ph, p["text"]) if p.get("white")
+                     else text_panel(W, ph, p["text"], p.get("sub", "")))
+        else:
+            src = Image.open(ROOT / p["image"]).convert("RGBA")
+            if ph is None:  # بێ ratio → بەپێی وێنە
+                ph = round(W * src.height / src.width)
+            panel = fit_panel(src, W, ph, p.get("focus", (0.5, 0.5)))
 
-        panel = fit_panel(src, W, ph, p.get("focus", (0.5, 0.5)))
         d = ImageDraw.Draw(panel, "RGBA")
 
         def _box(at):
@@ -235,6 +295,10 @@ def build(spec: dict, out: Path, mode="webtoon"):
             bubble(d, b["text"], _box(b.get("at", [0.05, 0.06, 0.44, 0.18])),
                    FONTS[b.get("font", "naske")], b.get("size", 30),
                    b.get("shape", "round"), b.get("tail", "bl"))
+
+        for it in p.get("fx", []):
+            sfx(panel, it["text"], (it["x"] * W, it["y"] * ph), it.get("size", 96),
+                tuple(it.get("color", [250, 246, 238, 255])), it.get("rot", 0))
 
         if p.get("caption"):
             caption_bar(d, p["caption"], 0, ph - 76, W)

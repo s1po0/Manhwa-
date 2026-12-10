@@ -1,141 +1,227 @@
 {
   "title": "THE WHITE LIGHT",
-  "subtitle": "CHAPTER ONE  ·  CROSSING THROUGH",
+  "subtitle": "CHAPTER ONE",
   "width": 720,
   "seamless": true,
   "panels": [
     {
-      "image": "assets/ch01/v01-ordinary.jpg",
+      "image": "assets/ch01/s01.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.04, 0.80, 0.11],
-         "text": "I was an ordinary person in my own world."},
-        {"type": "narr", "at": [0.06, 0.17, 0.72, 0.09],
-         "text": "Simple life. Simple dreams. Nothing special."}
+        {
+          "type": "narr",
+          "at": [
+            0.07,
+            0.045,
+            0.78,
+            0.075
+          ],
+          "size": 22,
+          "text": "Rain. Same street. Same nothing."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v08-protagonist.jpg",
+      "kind": "text",
+      "ratio": 0.34,
+      "text": "Thirty-one years old. No wife. No plan. No reason."
+    },
+    {
+      "image": "assets/ch01/s02.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.78, 0.10],
-         "text": "But fate never asks before it strikes."}
+        {
+          "type": "narr",
+          "at": [
+            0.07,
+            0.05,
+            0.74,
+            0.075
+          ],
+          "size": 21,
+          "text": "I was going to work."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v09-walk.jpg",
+      "image": "assets/ch01/style-anchor.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.06, 0.74, 0.10],
-         "text": "Tuesday morning. The same street. The same grey."},
-        {"type": "narr", "at": [0.06, 0.19, 0.70, 0.09],
-         "text": "I never heard the car coming."}
+        {
+          "type": "say",
+          "at": [
+            0.52,
+            0.055,
+            0.42,
+            0.085
+          ],
+          "size": 22,
+          "tail": "br",
+          "text": "Just one more day."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v02-accident.jpg",
-      "lettering": [
-        {"type": "say", "at": [0.08, 0.05, 0.62, 0.09], "size": 22, "tail": "bl",
-         "text": "There was no chance to escape."}
+      "image": "assets/ch01/s03.jpg",
+      "fx": [
+        {
+          "text": "KRAAK",
+          "x": 0.06,
+          "y": 0.26,
+          "size": 74,
+          "rot": -12
+        }
       ]
     },
     {
-      "image": "assets/ch01/v10-impact.jpg",
+      "kind": "text",
+      "ratio": 0.3,
+      "text": "A car horn. Then nothing under my feet."
+    },
+    {
+      "image": "assets/ch01/s04.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.07, 0.06, 0.66, 0.13], "size": 27,
-         "text": "Only a brief flash of pain —"}
+        {
+          "type": "narr",
+          "at": [
+            0.08,
+            0.06,
+            0.72,
+            0.06
+          ],
+          "size": 20,
+          "text": "Dark."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v11-pain.jpg",
+      "kind": "text",
+      "ratio": 0.28,
+      "text": "Not sleep. Not death. Just... absence."
+    },
+    {
+      "image": "assets/ch01/s05.jpg",
+      "fx": [],
       "lettering": [
-        {"type": "narr", "at": [0.08, 0.04, 0.84, 0.10], "size": 26,
-         "text": "— and then nothing at all."}
+        {
+          "type": "say",
+          "at": [
+            0.08,
+            0.72,
+            0.84,
+            0.075
+          ],
+          "size": 21,
+          "tail": "none",
+          "invert": true,
+          "text": "“You get one more life.”"
+        }
       ]
     },
     {
-      "image": "assets/ch01/v03-darkness.jpg",
+      "image": "assets/ch01/s06.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.07, 0.06, 0.80, 0.13],
-         "text": "I thought that was the end."},
-        {"type": "narr", "at": [0.07, 0.22, 0.76, 0.10],
-         "text": "I was wrong."}
+        {
+          "type": "narr",
+          "at": [
+            0.06,
+            0.72,
+            0.66,
+            0.06
+          ],
+          "size": 19,
+          "text": "It did not hurt."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v04-light.jpg",
+      "kind": "text",
+      "white": true,
+      "ratio": 0.64,
+      "text": "And then I was born."
+    },
+    {
+      "image": "assets/ch01/s07.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.72, 0.11],
-         "text": "Within that endless void, a pure white light appeared."},
-        {"type": "narr", "at": [0.06, 0.18, 0.66, 0.10],
-         "text": "It drifted closer — slowly, without sound."}
+        {
+          "type": "say",
+          "at": [
+            0.08,
+            0.05,
+            0.52,
+            0.075
+          ],
+          "size": 21,
+          "tail": "bl",
+          "text": "Faces."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v12-voice.jpg",
+      "image": "assets/ch01/s08.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.04, 0.84, 0.09],
-         "text": "Warm. But it did not burn."},
-        {"type": "say", "at": [0.10, 0.62, 0.80, 0.10], "size": 26, "tail": "none", "invert": true,
-         "text": "\u201cI am giving you another chance at life.\u201d"}
+        {
+          "type": "narr",
+          "at": [
+            0.07,
+            0.05,
+            0.7,
+            0.06
+          ],
+          "size": 20,
+          "text": "My hands were smaller than a coin."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v13-swaddled.jpg",
+      "kind": "text",
+      "ratio": 0.26,
+      "text": "So that was it. I died."
+    },
+    {
+      "kind": "text",
+      "white": true,
+      "ratio": 0.26,
+      "text": "And someone answered."
+    },
+    {
+      "image": "assets/ch01/s09.jpg",
       "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.78, 0.11],
-         "text": "The light swallowed everything whole."},
-        {"type": "narr", "at": [0.06, 0.18, 0.74, 0.10],
-         "text": "When I opened my eyes, everything was blurry."}
+        {
+          "type": "narr",
+          "at": [
+            0.06,
+            0.05,
+            0.74,
+            0.065
+          ],
+          "size": 21,
+          "text": "Not my world."
+        }
       ]
     },
     {
-      "image": "assets/ch01/v14-eyes.jpg",
-      "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.78, 0.10],
-         "text": "Like looking up from beneath water."}
-      ]
+      "kind": "text",
+      "ratio": 0.34,
+      "text": "And I was already three days old when I noticed the sky had two moons."
     },
     {
-      "image": "assets/ch01/v15-tiny-hands.jpg",
+      "image": "assets/ch01/s09.jpg",
+      "focus": [
+        0.5,
+        0.12
+      ],
+      "ratio": 1.05,
       "lettering": [
-        {"type": "narr", "at": [0.07, 0.05, 0.78, 0.10],
-         "text": "I tried to move my arms, my legs."},
-        {"type": "narr", "at": [0.07, 0.17, 0.74, 0.09],
-         "text": "Nothing moved."}
-      ]
-    },
-    {
-      "image": "assets/ch01/v05-newborn.jpg",
-      "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.80, 0.10],
-         "text": "Strange faces leaned over me."}
-      ]
-    },
-    {
-      "image": "assets/ch01/v06-hands.jpg",
-      "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.76, 0.10],
-         "text": "Tiny hands. Wrapped in unfamiliar cloth."},
-        {"type": "narr", "at": [0.06, 0.17, 0.70, 0.09], "size": 27,
-         "text": "I was a newborn."}
-      ]
-    },
-    {
-      "image": "assets/ch01/v16-language.jpg",
-      "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.80, 0.11],
-         "text": "Their words were noise at first."},
-        {"type": "narr", "at": [0.06, 0.18, 0.78, 0.10],
-         "text": "Then, like a lock clicking open inside my mind — I understood."}
-      ]
-    },
-    {
-      "image": "assets/ch01/v17-world-reveal.jpg",
-      "lettering": [
-        {"type": "narr", "at": [0.06, 0.05, 0.80, 0.10],
-         "text": "This was no dream. This was not my old life."},
-        {"type": "narr", "at": [0.06, 0.17, 0.72, 0.09],
-         "text": "This is a fantasy world."},
-        {"type": "say", "at": [0.09, 0.86, 0.82, 0.09], "size": 23, "tail": "none", "invert": true,
-         "text": "— and this time, I have been given a fresh start."}
+        {
+          "type": "say",
+          "at": [
+            0.08,
+            0.05,
+            0.62,
+            0.072
+          ],
+          "size": 21,
+          "tail": "bl",
+          "text": "This time, I don't waste it."
+        }
       ]
     }
   ]
