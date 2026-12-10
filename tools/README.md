@@ -51,3 +51,10 @@ python3 -m venv .venv
 3. **PIL** — بڵاوە و دەق دەکێشێت لەسەر وێنە
 
 > ⚠️ ئەمە تەنها شێوەی بینراوە، نەک editingی فۆنت. لەبەر ئەوەی `libraqm` لێرە نییە، جێبەجێکردنی HarfBuzz نییە — بەڵام `arabic-reshaper` باش کار دەکات.
+## kbpage.py — پێکهێنەری پەڕە
+
+```bash
+.venv/bin/python tools/kbpage.py --script chapters/ch01.json --out out/ch01.png
+```
+
+`chapters/ch01.json` — سکیمای نموونە لە `chapters/ch01.example.json`.
