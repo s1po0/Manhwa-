@@ -80,7 +80,7 @@ function caption(ctx, b) {
   ctx.shadowBlur = 24;
   ctx.shadowOffsetY = 8;
   roundRect(ctx, b.x, b.y, b.w, b.h, 8);
-  ctx.fillStyle = 'rgba(10,12,20,0.93)';
+  ctx.fillStyle = 'rgba(8,10,17,0.985)';
   ctx.fill();
   ctx.restore();
 

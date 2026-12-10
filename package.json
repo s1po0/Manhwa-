@@ -21,6 +21,7 @@
     "@fontsource/bangers": "^5.3.1",
     "@fontsource/comic-neue": "^5.3.1",
     "@fontsource/noto-sans-arabic": "^5.3.1",
-    "@napi-rs/canvas": "^1.2.1"
+    "@napi-rs/canvas": "^1.2.1",
+    "pdf-lib": "^1.17.1"
   }
 }

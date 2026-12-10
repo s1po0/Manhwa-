@@ -18,7 +18,8 @@ Every page is exported on its own as **800 × 5280 px**.
 ## Rebuild
 ```bash
 npm install
-node scripts/build.js          # reads story/chapter-01.json
+node scripts/build.js          # rebuild the 6 strips
+node scripts/pdf.js            # pack them into out/chapter-01.pdf
 ```
 - `assets/chapter-01/` — raw AI art panels
 - `story/chapter-01.json` — layout: art crop + captions + speech bubbles
