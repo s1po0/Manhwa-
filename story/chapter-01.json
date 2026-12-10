@@ -1,0 +1,97 @@
+{
+  "folder": "chapter-01",
+  "slug": "chapter-01",
+  "scenes": [
+    {
+      "out": "01-accident.png",
+      "src": "p1-accident.png",
+      "artY": 200,
+      "artH": 4900,
+      "blocks": [
+        { "type": "label", "x": 400, "y": 96, "text": "CHAPTER 1", "size": 46, "color": "#ffd678", "align": "center", "spacing": 12 },
+        { "type": "label", "x": 400, "y": 150, "text": "CROSSING THROUGH THE WHITE LIGHT", "size": 22, "color": "#cfd3e2", "align": "center", "spacing": 4 },
+        { "type": "caption", "x": 60, "y": 3850, "w": 680, "h": 330,
+          "text": "I was just an ordinary person in my own world — a simple life, simple dreams, nothing particularly special about me." },
+        { "type": "bubble", "x": 70, "y": 4230, "w": 660, "h": 300, "size": 36,
+          "text": "Then fate struck. One single, unexpected instant. A brief flash of pain — and then... darkness." },
+        { "type": "sfx", "x": 560, "y": 4650, "text": "CRASH!", "size": 96, "rot": -9 }
+      ]
+    },
+    {
+      "out": "02-white-light.png",
+      "src": "p2-whitelight.png",
+      "artY": 240,
+      "artH": 4800,
+      "blocks": [
+        { "type": "label", "x": 60, "y": 100, "text": "02  /  THE VOID", "size": 26, "color": "#8f93a8", "spacing": 6 },
+        { "type": "caption", "x": 60, "y": 3700, "w": 680, "h": 320,
+          "text": "I thought that was the end. But within that boundless void, a pure, white light appeared." },
+        { "type": "caption", "x": 60, "y": 4060, "w": 680, "h": 260,
+          "text": "Warm, yet it did not burn. Silent, yet overflowing with a meaning I could not put into words." },
+        { "type": "bubble", "x": 100, "y": 4380, "w": 600, "h": 420, "shape": "pill", "emph": true, "size": 42,
+          "text": "\"I am giving you another chance at life.\"" }
+      ]
+    },
+    {
+      "out": "03-new-eyes.png",
+      "src": "p3-faces.png",
+      "artY": 180,
+      "artH": 4900,
+      "blocks": [
+        { "type": "label", "x": 60, "y": 100, "text": "03  /  NEW EYES", "size": 26, "color": "#8f93a8", "spacing": 6 },
+        { "type": "caption", "x": 60, "y": 3720, "w": 680, "h": 300,
+          "text": "When I opened my eyes, everything was blurry and out of focus — like looking up from beneath water." },
+        { "type": "bubble", "x": 80, "y": 4070, "w": 640, "h": 300, "size": 35,
+          "text": "I tried to move my arms and legs... but my body felt impossibly light and weak." },
+        { "type": "caption", "x": 60, "y": 4420, "w": 680, "h": 330,
+          "text": "Above me, silhouettes of several strangers came into view. Their clothes, their voices, the very air — everything felt completely foreign." }
+      ]
+    },
+    {
+      "out": "04-baby-hands.png",
+      "src": "p4-hands.png",
+      "artY": 200,
+      "artH": 4850,
+      "blocks": [
+        { "type": "label", "x": 60, "y": 100, "text": "04  /  THE TRUTH", "size": 26, "color": "#8f93a8", "spacing": 6 },
+        { "type": "bubble", "x": 90, "y": 3500, "w": 620, "h": 280, "size": 34,
+          "text": "I looked down at my hands... tiny fingers wrapped in cloth." },
+        { "type": "caption", "x": 60, "y": 3850, "w": 680, "h": 340, "size": 34,
+          "text": "And in that instant, the truth hit me like a hammer:\nI was a newborn baby." },
+        { "type": "sfx", "x": 400, "y": 4420, "text": "...WHAT?!", "size": 88, "rot": -5 }
+      ]
+    },
+    {
+      "out": "05-auto-language.png",
+      "src": "p5-language.png",
+      "artY": 240,
+      "artH": 4800,
+      "blocks": [
+        { "type": "label", "x": 60, "y": 100, "text": "05  /  AUTO-TRANSLATE", "size": 26, "color": "#8f93a8", "spacing": 6 },
+        { "type": "sfx", "x": 250, "y": 3550, "text": "KLIK!", "size": 100, "rot": -10, "c1": "#b8f2ff", "c2": "#4cc9f0" },
+        { "type": "caption", "x": 60, "y": 3720, "w": 680, "h": 330,
+          "text": "At first the sounds were just noise. Then, automatically — as if a lock had clicked open inside my mind —" },
+        { "type": "bubble", "x": 80, "y": 4090, "w": 640, "h": 340, "emph": true, "size": 36,
+          "text": "every word, every sentence translated itself straight into my thoughts." },
+        { "type": "caption", "x": 60, "y": 4470, "w": 680, "h": 280,
+          "text": "As if it had always been my mother tongue." }
+      ]
+    },
+    {
+      "out": "06-new-world.png",
+      "src": "p6-world.png",
+      "artY": 200,
+      "artH": 4900,
+      "blocks": [
+        { "type": "label", "x": 60, "y": 100, "text": "06  /  A FRESH START", "size": 26, "color": "#8f93a8", "spacing": 6 },
+        { "type": "caption", "x": 60, "y": 3620, "w": 680, "h": 320,
+          "text": "That was the moment I knew for certain: this was no dream, and this was not my old life." },
+        { "type": "bubble", "x": 100, "y": 3990, "w": 600, "h": 300, "shape": "pill", "emph": true, "size": 40,
+          "text": "This is a fantasy world." },
+        { "type": "caption", "x": 60, "y": 4340, "w": 680, "h": 380,
+          "text": "A world whose rules, dangers and secrets are still a mystery to me... yet this time, I have been given a fresh start." },
+        { "type": "label", "x": 400, "y": 4930, "text": "TO BE CONTINUED", "size": 30, "color": "#ffd678", "align": "center", "spacing": 12 }
+      ]
+    }
+  ]
+}
