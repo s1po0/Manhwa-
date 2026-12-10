@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ستایلی مانهوا — هەڵبژاردنی کۆتایی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --jade:#5aa88a; --gold:#c9a86a; }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:60px 32px 90px;
+    background:
+      radial-gradient(1100px 600px at 75% -10%, #1c3b3a 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 105%, #3b1f2e 0%, transparent 58%),
+      #0a0c0e;
+    color:#eae7e2;
+    font-family:'Noto Kufi Arabic', system-ui, sans-serif;
+    min-height:100vh;
+  }
+  header{max-width:1320px;margin:0 auto 52px}
+  .kicker{font-size:11.5px;letter-spacing:.2em;color:var(--jade);margin:0 0 16px;font-weight:500}
+  h1{
+    font-size:clamp(27px,3.6vw,48px);font-weight:700;line-height:1.22;margin:0 0 18px;
+    background:linear-gradient(95deg,#fff 0%,#a8dcc5 42%,#d9c08a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{font-weight:300;color:#a8b0ac;max-width:64ch;line-height:2;margin:0}
+
+  .grid{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;
+  }
+  figure{
+    margin:0;border-radius:16px;overflow:hidden;background:#0e1114;
+    border:1px solid rgba(255,255,255,.09);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s;
+  }
+  figure:hover{transform:translateY(-8px);box-shadow:0 30px 60px -22px rgba(0,0,0,.95);border-color:rgba(90,168,138,.45)}
+  .shot{position:relative}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+  .tagline{
+    position:absolute;top:14px;right:14px;
+    background:rgba(6,9,10,.75);backdrop-filter:blur(12px);
+    border:1px solid rgba(90,168,138,.45);
+    border-radius:999px;padding:6px 14px;font-size:11.5px;color:#9ddfc2;font-weight:500;
+  }
+  figcaption{padding:22px 24px 26px}
+  h2{font-size:19px;font-weight:700;margin:0 0 12px;color:#fff;line-height:1.5}
+  p{font-size:13.5px;line-height:1.95;font-weight:300;color:#a4aba7;margin:0 0 16px}
+  .swatches{display:flex;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+  .swatches li{width:26px;height:26px;border-radius:7px;border:1px solid rgba(255,255,255,.16)}
+  .note{font-size:12px;color:#8fd4b4;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;line-height:1.9}
+  footer{
+    max-width:1320px;margin:70px auto 0;padding:30px 0 0;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:13px;color:#78807c;line-height:2.1;font-weight:300;
+  }
+  footer b{color:#c2c9c4;font-weight:500}
+  .ok{color:#8fd4b4}
+  .no{color:#d98a8a}
+  code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-size:12px;color:#cfdcd6;direction:ltr;display:inline-block;margin:2px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">مانهوا · هەڵبژاردنی کۆتایی</p>
+  <h1>مانهوای ڕاستەقینە</h1>
+  <p class="sub">ئەم جارە خەتی ڕەشی ئەستوور و هەچینگەکە نەماوە — خەتەکە زۆر نازک و باریکە، نیگارکێشییەکە نەرم و تێکەڵە. جلی هانفو، قژی درێژی شەق، هەستی ئەمرتایی و ڕەنگی جواهیر. ئەمە ستایلی مانهوا/گومانە.</p>
+</header>
+
+<main class="grid">
+
+  <figure>
+    <div class="shot">
+      <span class="tagline">پۆرترێت</span>
+      <img src="manhua-v1-portrait.png" alt="پۆرترێتی مانهوا — جلی هانفوی سەوز">
+    </div>
+    <figcaption>
+      <h2>ئەمرتایی ئارام</h2>
+      <p>قژی درێژی شین-ڕەش، خەتە شووشەییە پۆرسلینییەکە، چاوی فینیکسی درێژ، جلی هانفوی سەوزی جەید لەگەڵ هێڵی زێڕین، گلۆپی جەید. پتەڵی گوڵ و هەوری چیای لاواز لە پاشەوە.</p>
+      <ul class="swatches">
+        <li style="background:#6fae91"></li>
+        <li style="background:#1b2233"></li>
+        <li style="background:#e8d4b8"></li>
+        <li style="background:#f2a7b8"></li>
+        <li style="background:#c9a86a"></li>
+      </ul>
+      <p class="note">باشترین بۆ: کارەکتەر شیت · پانێلی نزیک</p>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <div class="shot">
+      <span class="tagline">تەواو</span>
+      <img src="manhua-v2-fullbody.png" alt="تەواوی لەشی مانهوا — شمشێرباز و دراژی جەید">
+    </div>
+    <figcaption>
+      <h2>شمشێربازی جەید</h2>
+      <p>جلێکی درێژی سەوزی جەید بە نەخشی زێڕینی دراژ، پشتێنی سوور، شمشێرێکی جیان لەگەڵ گوڵاوی سوور، و دراژێکی ڕۆحی جەید کە بە هەورا دەسووڕێتەوە. مانگێکی لاواز لە ئاسمان.</p>
+      <ul class="swatches">
+        <li style="background:#3e7a5e"></li>
+        <li style="background:#f0e6d0"></li>
+        <li style="background:#c0392b"></li>
+        <li style="background:#c9a86a"></li>
+        <li style="background:#9fb8d4"></li>
+      </ul>
+      <p class="note">باشترین بۆ: کاڤەر · ناساندنی کارەکتەر</p>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <div class="shot">
+      <span class="tagline">ئیپیک</span>
+      <img src="manhua-v3-dragon.png" alt="کاڤەری ئیپیک — دراژی زێڕین و بروسک">
+    </div>
+    <figcaption>
+      <h2>دراژی زێڕین</h2>
+      <p>دراژێکی ڕۆژهەڵاتی بە تەواوی زێڕین لەگەڵ سەوزی جەید، کە بە هەوری ڕەشی بروسکاڵاودا دەسووڕێتەوە، بروسکی شین، ئاگر و بەردی فڕیو. کارەکتەر بە جلی سووری خوێن و زێڕین دەستی بۆ ئاسمان بەرز کردووەتەوە.</p>
+      <ul class="swatches">
+        <li style="background:#e8b93c"></li>
+        <li style="background:#8e1b24"></li>
+        <li style="background:#2a3a5c"></li>
+        <li style="background:#4a9b7a"></li>
+        <li style="background:#f5e0a8"></li>
+      </ul>
+      <p class="note">باشترین بۆ: کاڤەری سەرەکی · پۆستەر</p>
+    </figcaption>
+  </figure>
+
+</main>
+
+<footer>
+  <b>چۆن مانهوا لە comic جیا دەبێتەوە (ڕێسا):</b><br>
+  <span class="ok">✓ بەکاربهێنە:</span>
+  <code>very thin delicate lineart</code>
+  <code>painterly blended rendering</code>
+  <code>Chinese manhua / guoman aesthetic</code>
+  <code>hanfu layered robes</code>
+  <code>extremely long flowing hair</code>
+  <code>jade and gold ornaments</code>
+  <code>ethereal glow and floating petals</code>
+  <code>rich jewel tones</code><br><br>
+  <span class="no">✗ قەدەغە:</span>
+  <code>thick black ink outlines</code>
+  <code>cross-hatching</code>
+  <code>screentone / halftone dots</code>
+  <code>western comic inking</code>
+  <code>hard-edged cel shadows</code>
+  <code>dry brush texture</code><br><br>
+  <b>تێبینی گرنگ:</b> ئەم ڕێسایانە پێچەوانەی ڕاپۆرتی پێشوون — پێشتر بۆ «مانهوای کۆری» هەچینگ و تۆڕی خاڵ باش بوو، بەڵام بۆ «مانهوا» دەبێت خەت زۆر نازک و نەرم بێت. ئێستا ئەم ڕێسایە دەگرین.
+</footer>
+
+</body>
+</html>
